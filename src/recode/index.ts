@@ -113,6 +113,28 @@ function findColumn(dataset: Dataset, name: string): DatasetColumn | undefined {
   return dataset.columns.find((column) => column.name === name);
 }
 
+function resolveIndicator(
+  columnsByItem: ReadonlyMap<string, readonly DatasetColumn[]>,
+  itemCode: string,
+  path: string,
+  issues: Finding[],
+): DatasetColumn | undefined {
+  const matches = columnsByItem.get(itemCode);
+  if (!matches?.length) {
+    issues.push(finding(ERROR_CODES.unknown_column, path, `No indicator column mapped to item ${itemCode}.`));
+    return undefined;
+  }
+  if (matches.length > 1) {
+    issues.push(finding(
+      ERROR_CODES.duplicate_code,
+      path,
+      `Multiple indicator columns for ${itemCode}: ${matches.map((column) => column.name).join(", ")}. Map exactly one.`,
+    ));
+    return undefined;
+  }
+  return matches[0];
+}
+
 function indicatorValues(row: Readonly<Record<string, CellValue>>, dataset: Dataset): number[] | undefined {
   const values: number[] = [];
   for (const column of dataset.columns) {
@@ -139,6 +161,19 @@ export function compileRecode(
   const plan = parseRecodePlan(input);
   const issues: Finding[] = [];
   const index = indexInstrument(instrument);
+  // Build the mapping from original survey answers, never from derived columns.
+  const columnsByItem = new Map<string, DatasetColumn[]>();
+  for (const column of dataset.columns) {
+    if (column.role !== "indicator" || !column.itemCode) {
+      continue;
+    }
+    const matches = columnsByItem.get(column.itemCode);
+    if (matches) {
+      matches.push(column);
+    } else {
+      columnsByItem.set(column.itemCode, [column]);
+    }
+  }
   const columns: DatasetColumn[] = dataset.columns.map((column) => ({ ...column }));
   const existing = new Set(columns.map((column) => column.name));
   const rows = cloneRows(dataset);
@@ -169,15 +204,8 @@ export function compileRecode(
         );
         continue;
       }
-      const source = dataset.columns.find((column) => column.itemCode === operation.itemCode);
+      const source = resolveIndicator(columnsByItem, operation.itemCode, `operations[${operationIndex}].itemCode`, issues);
       if (!source) {
-        issues.push(
-          finding(
-            ERROR_CODES.unknown_column,
-            `operations[${operationIndex}].itemCode`,
-            `No dataset column mapped to item ${operation.itemCode}.`,
-          ),
-        );
         continue;
       }
       const min = itemRef.construct.scale.min;
@@ -287,19 +315,11 @@ export function compileRecode(
         );
         continue;
       }
-      const itemColumns = construct.items.map((item) => {
-        const column = dataset.columns.find((entry) => entry.itemCode === item.code);
-        return { item, column };
-      });
-      const missingMap = itemColumns.filter((entry) => !entry.column);
-      if (missingMap.length > 0) {
-        issues.push(
-          finding(
-            ERROR_CODES.unknown_column,
-            `operations[${operationIndex}]`,
-            `Construct ${construct.code} is missing indicator columns for ${missingMap.map((entry) => entry.item.code).join(", ")}.`,
-          ),
-        );
+      const itemColumns = construct.items.map((item) => ({
+        item,
+        column: resolveIndicator(columnsByItem, item.code, `operations[${operationIndex}]`, issues),
+      }));
+      if (itemColumns.some(({ column }) => column === undefined)) {
         continue;
       }
       let affected = 0;
