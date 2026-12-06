@@ -1,42 +1,52 @@
 # @agentbiz/quant-research
 
-`@agentbiz/quant-research` turns a declared research instrument into a checked codebook, recode artifact, coverage result, and analysis specification before anyone opens SPSS, AMOS, SmartPLS, or lavaan.
+Check a survey instrument and prepare the artifacts you need before analysis:
+a codebook, a coverage report, a dataset audit, a recoded dataset, and
+specifications for SPSS, lavaan, AMOS, or SmartPLS.
 
-Large language models do not reliably keep Likert bounds, reverse-keyed items, construct codes, or SEM path lists consistent. This library is the typed contract those agents should call **before** anyone opens SPSS, AMOS, SmartPLS, or lavaan.
-
-It compiles JSON in and emits dictionaries, coverage maps, recode artifacts, SPSS syntax, lavaan specs, AMOS path lists, and SmartPLS indicator maps. It does **not** estimate models, compute fit indices, write Excel or Google Sheets, or call a model provider.
-
-**Live status (2026-09-06):** public alpha (`0.1.0-alpha.6` on GitHub and npm, 0 stars, 0 forks). No external user, downstream repository, or pilot is verified. The npm `alpha` and `latest` dist-tags both resolve `0.1.0-alpha.6`, and the `v0.1.0-alpha.6` tag matches the published tarball; do not count registry downloads as human adoption. This release is a deterministic contract and emitter library. It does not estimate SEM, compute fit indices, write Excel or Google Sheets, call a model provider, or claim adoption, downloads, or dependent repositories.
-
-> If it caught one inconsistent recode before analysis,
-> [star it](https://github.com/daichunghy/quant-research/stargazers). That is
-> the only growth signal this repo tracks.
+The CLI and TypeScript library take typed JSON. They check item codes, response
+bounds and reverse keys. Audits report problems; recodes add columns without
+overwriting the original responses. The package does not fit models, compute
+statistics, write spreadsheets, or call a model provider.
 
 ## Install from npm
 
-Install the public alpha from the npm registry:
-
-```bash
-npm install @agentbiz/quant-research@alpha
-```
-
-Run the complete packaged workflow without cloning the repository:
+Use Node.js 20 or 22. In an empty directory, run the published alpha with the
+bundled service-quality example. No source checkout, API key, or statistical
+software is needed.
 
 ```bash
 npm install --save-exact @agentbiz/quant-research@0.1.0-alpha.6
 npx agentbiz-quant-workflow --workflow service-quality --out ./quant-output
 ```
 
-The command writes a reproducible bundle with a human-readable
-`workflow-summary.md`; it preserves rows and raw columns and reports that no
-statistical engine executed.
+Look for these lines in the output:
 
-The package targets Node.js 20 and 22. Use the GitHub repository for release
-notes, boundary documents, examples, and issue reporting.
+```text
+rows preserved: raw 6, audited 6, recoded 6; raw columns preserved: true
+statistical engine executed: false
+```
+
+Open `quant-output/workflow-summary.md` for the six step statuses and emitted
+filenames. For example, the first row in `recode.json` keeps the original
+`REL3` response of 2 and adds `REL3_R` with a value of 6. The sample items
+are synthetic demonstrations, not published scales.
+
+## Where to go next
+
+| If you want to… | Start here |
+| --- | --- |
+| Read the output or try the TAM example | [First-use walkthrough](docs/first-use.md) |
+| Adapt the workflow to your own instrument | [Example workflow descriptor](examples/service-quality-workflow/workflow.json) and [JSON Schemas](schemas/) |
+| Inspect a four-factor example with mixed scales | [Workflow-readiness demonstration](examples/workflow-readiness-instrument.json) |
+| Call the library or connect an agent | [Library](#library) or [MCP and agent skill](#mcp-and-agent-skill) |
+| Develop or reproduce the source | [Verify from source](#verify-from-source) and [Contributing](.github/CONTRIBUTING.md) |
+
+See `npx agentbiz-quant --help` for individual CLI commands.
 
 ## Verify from source
 
-To reproduce the committed release locally, use the verified GitHub tag:
+Clone the published version to reproduce the quick start from source:
 
 ```bash
 git clone --branch v0.1.0-alpha.6 https://github.com/daichunghy/quant-research.git
@@ -45,53 +55,21 @@ npm ci
 npm run verify
 ```
 
-Support and first-run questions: [`.github/SUPPORT.md`](.github/SUPPORT.md) or [GitHub Discussions](https://github.com/daichunghy/quant-research/discussions).
+For development, clone the default branch instead and use the same npm
+commands. See [release notes](CHANGELOG.md), [reproducibility](docs/REPRODUCIBILITY.md),
+[citation](CITATION.cff), and [support](.github/SUPPORT.md).
 
-quant-research is a standalone repository. It is not PatchGate, contribkit, or OpenSheet-AI. See [docs/BOUNDARY.md](docs/BOUNDARY.md).
-For citation and clean-room reproduction, see [`CITATION.cff`](CITATION.cff) and
-[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+## MCP and agent skill
 
-The shortest route to a concrete artifact is the [first-use walkthrough](docs/first-use.md).
+After installing the package, run the stdio server with
+`npx agentbiz-quant-mcp`. From a source checkout, run
+`npm run build` and then `node dist/mcp.js`. This server expects
+`Content-Length`-framed JSON-RPC on standard input and output. Use the
+[TypeScript API](#library) if your client requires another framing format.
 
-## Install (local)
-
-```bash
-npm install
-npm run verify
-```
-
-```bash
-node dist/cli.js compile examples/tam-instrument.json
-node dist/cli.js compile examples/service-quality-instrument.json
-node dist/cli.js codebook examples/tam-instrument.json
-node dist/cli.js recode examples/tam-instrument.json examples/tam-dataset.json
-node dist/cli.js gap examples/tam-instrument.json examples/tam-observed.json
-node dist/cli.js audit examples/tam-instrument.json examples/tam-dataset.json
-node dist/cli.js emit-lavaan examples/tam-bundle.json
-node dist/cli.js emit-spss examples/tam-bundle.json
-node dist/cli.js csv examples/tam-dataset.json
-```
-
-Run the complete service-quality example through the named local workflow mode:
-
-```bash
-node scripts/research-workflow.mjs --workflow service-quality --out /tmp/quant-research-service-quality-workflow
-```
-
-Use `node scripts/research-workflow.mjs --help` to see the named modes and the
-descriptor form. The output directory includes a human-readable
-`workflow-summary.md` and machine-readable JSON summary. The workflow emits
-specifications only; its summary reports row/raw-column preservation and
-`statistical engine executed: false`.
-
-The `examples/workflow-readiness-*.json` family is a second bundled
-demonstration. It uses four factors with 4/3/5/4 items, mixed 1–7 and 1–5
-scales, reverse-keyed items, and a formative factor. Every item is labelled
-`demonstration` and is explicitly not a published scale; the files contain no
-research citation or provenance claim.
-MCP stdio: `node dist/mcp.js` (`agentbiz-quant-mcp`). Tools are executable through `executeTool`, not documentation-only.
-
-Agent skill: copy `skills/quant-research/SKILL.md` into the target agent's skill directory, or use the installed package with `AGENTBIZ_QUANT_RESEARCH_ROOT` pointing at a clone. The skill is portable and does not assume the maintainer's filesystem path.
+To add the agent skill, copy [its instructions](skills/quant-research/SKILL.md)
+into your agent's skill directory. Set `AGENTBIZ_QUANT_RESEARCH_ROOT` to a
+source checkout if you want the skill to use that checkout.
 
 ## Library
 
@@ -149,12 +127,7 @@ The alpha is locally verified by `npm run verify`, including schema reconciliati
   waves.
 - Agent builders who need a typed contract layer under a research copilot.
 - Not a fit if you want fit indices, estimation, or item deletion — see
-  Non-goals.
-
-If it caught one inconsistent recode for you, star the repository. It helps
-other researchers find the contracts.
-
-Release history: [CHANGELOG.md](CHANGELOG.md).
+  [Non-goals](#non-goals).
 
 Agent-assisted changes follow the [verification map](docs/agent-verification-map.md) and [evaluation protocol](docs/agent-evaluation-protocol.md). Run `npm run agent-eval -- QR-01` for a manifest-backed local acceptance task.
 
