@@ -35,8 +35,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies and enforce Node.js compatibility
+        run: npm ci --engine-strict
 
       - name: Verify package
         run: npm run verify
