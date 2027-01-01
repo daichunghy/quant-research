@@ -1,3 +1,4 @@
+import { readCell } from "../core/cell.js";
 import { ERROR_CODES, finding, throwIfErrors, type Finding } from "../core/errors.js";
 import {
   requireColumnName,
@@ -141,7 +142,7 @@ function indicatorValues(row: Readonly<Record<string, CellValue>>, dataset: Data
     if (column.role !== "indicator") {
       continue;
     }
-    const raw = row[column.name];
+    const raw = readCell(row, column.name);
     if (raw === null || raw === undefined) {
       return undefined;
     }
@@ -212,7 +213,7 @@ export function compileRecode(
       const max = itemRef.construct.scale.max;
       let affected = 0;
       for (const [rowIndex, row] of rows.entries()) {
-        const raw = row[source.name];
+        const raw = readCell(row, source.name);
         if (raw === null || raw === undefined) {
           row[operation.as] = null;
           continue;
@@ -252,7 +253,7 @@ export function compileRecode(
       const sourceColumn = columns.find((column) => column.name === operation.from);
       let affected = 0;
       for (const row of rows) {
-        const value = row[operation.from] ?? null;
+        const value = readCell(row, operation.from) ?? null;
         row[operation.as] = value;
         if (value !== null) {
           affected += 1;
@@ -283,7 +284,7 @@ export function compileRecode(
       const sentinels = new Set(operation.sentinels.map((item) => JSON.stringify(item)));
       let affected = 0;
       for (const row of rows) {
-        const value = row[operation.column] ?? null;
+        const value = readCell(row, operation.column) ?? null;
         if (value !== null && sentinels.has(JSON.stringify(value))) {
           row[operation.as] = null;
           affected += 1;
@@ -330,7 +331,7 @@ export function compileRecode(
           if (!column) {
             continue;
           }
-          const raw = row[column.name];
+          const raw = readCell(row, column.name);
           if (raw === null || raw === undefined) {
             continue;
           }
