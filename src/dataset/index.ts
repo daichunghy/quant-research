@@ -1,3 +1,4 @@
+import { readCell } from "../core/cell.js";
 import { ERROR_CODES, finding, throwIfErrors, type Finding } from "../core/errors.js";
 import {
   requireColumnName,
@@ -172,7 +173,7 @@ export function auditDataset(input: unknown, instrument: Instrument): Compiled<A
 
   for (const [rowIndex, row] of dataset.rows.entries()) {
     if (idColumn) {
-      const idValue = row[idColumn.name] ?? null;
+      const idValue = readCell(row, idColumn.name) ?? null;
       if (idValue !== null) {
         const key = cellKey(idValue);
         const previous = idSeen.get(key);
@@ -196,7 +197,7 @@ export function auditDataset(input: unknown, instrument: Instrument): Compiled<A
     const indicatorValues: number[] = [];
     let rowComplete = true;
     for (const column of indicatorColumns) {
-      const raw = row[column.name];
+      const raw = readCell(row, column.name);
       if (raw === null || raw === undefined) {
         missingCells += 1;
         rowComplete = false;
@@ -218,7 +219,7 @@ export function auditDataset(input: unknown, instrument: Instrument): Compiled<A
         outOfBoundCells += 1;
         details.push({
           rowIndex,
-          id: idColumn ? (row[idColumn.name] ?? null) : null,
+          id: idColumn ? (readCell(row, idColumn.name) ?? null) : null,
           kind: "out-of-bound",
           detail: `${column.name}=${raw} outside ${itemRef.construct.scale.min}-${itemRef.construct.scale.max}.`,
         });
@@ -238,7 +239,7 @@ export function auditDataset(input: unknown, instrument: Instrument): Compiled<A
       if (straightLineRowIndexes.length <= STRAIGHT_LINE_INDEX_CAP) {
         details.push({
           rowIndex,
-          id: idColumn ? (row[idColumn.name] ?? null) : null,
+          id: idColumn ? (readCell(row, idColumn.name) ?? null) : null,
           kind: "straight-line",
           detail: `All ${indicatorValues.length} indicators equal ${indicatorValues[0]}.`,
         });
