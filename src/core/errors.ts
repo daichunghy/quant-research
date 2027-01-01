@@ -22,6 +22,7 @@ export const ERROR_CODES = {
   empty_operations: "empty_operations",
   under_identified: "under_identified",
   invalid_receipt: "invalid_receipt",
+  unsupported_inline_data: "unsupported_inline_data",
 } as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];
