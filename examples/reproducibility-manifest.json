@@ -68,6 +68,10 @@
     {
       "path": "examples/workflow-readiness-topic-card.json",
       "sha256": "sha256:2d4980adfed94d8dc1aac2ebe59283369687ae168d49f3a188c9d17b90a781e5"
+    },
+    {
+      "path": "examples/workflow-readiness-workflow.json",
+      "sha256": "sha256:822746ec9e43eb2cf2a7639a23af66c27fa975d2cdc848c8ab5f974519f89b4d"
     }
   ],
   "replays": [

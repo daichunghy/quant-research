@@ -72,6 +72,11 @@ async function main() {
     const workflow = run(workflowBinary, ["--workflow", "service-quality", "--out", workflowOutput], consumer);
     if (!workflow.includes("statistical engine executed: false")) fail("installed workflow did not report its execution boundary");
     if (!existsSync(join(workflowOutput, "workflow-summary.md"))) fail("installed workflow did not write markdown summary");
+    const readinessOutput = join(temporary, "workflow-readiness-output");
+    const readiness = run(workflowBinary, ["--workflow", "workflow-readiness", "--out", readinessOutput], consumer);
+    if (!readiness.includes("workflow: workflow-readiness (demonstration)") || !readiness.includes("statistical engine executed: false") || !existsSync(join(readinessOutput, "smartpls.json"))) {
+      fail("installed mixed-scale workflow did not emit its demonstration PLS specification");
+    }
     run(
       process.execPath,
       ["--input-type=module", "-e", "import('@agentbiz/quant-research').then(({ COMPILER_VERSION }) => { if (typeof COMPILER_VERSION !== 'string') process.exit(1); })"],

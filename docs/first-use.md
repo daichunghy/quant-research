@@ -54,7 +54,27 @@ The outputs should make the following visible:
 - covered, partial, missing, mismatch, and unexpected indicators;
 - declared syntax for lavaan or SPSS without pretending that estimation ran.
 
-The TAM and service-quality inputs are demonstrations, not published scales. This package does not
+## Mixed-scale PLS demonstration from source
+
+From a current source checkout (not the published alpha.6 CLI), run:
+
+```bash
+npm run build
+node scripts/research-workflow.mjs --workflow workflow-readiness --out /tmp/quant-workflow-readiness
+```
+
+The [descriptor](../examples/workflow-readiness-workflow.json) reuses the four-factor
+instrument with 16 items, mixed 1–5 and 1–7 scales, four reverse keys, and one
+formative construct. The four synthetic rows include a missing response and a
+straight-line response; both remain in the data. Inspect the audit and recode
+artifacts for the flags and new columns. The SmartPLS map describes item codes
+and Mode A/B; it is not an import-ready fitted model. Before external analysis,
+map reverse-keyed indicators to their new `_R` columns in the recoded data
+explicitly. The CSV and SPSS data files contain raw responses. This workflow
+does not emit reflective-only reliability or CB-SEM syntax for the formative
+construct.
+
+The TAM, service-quality and workflow-readiness inputs are demonstrations, not published scales. This package does not
 estimate SEM, compute fit indices, write spreadsheets, call a model provider,
 or decide whether a measurement model is valid.
 

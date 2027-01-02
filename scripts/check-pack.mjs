@@ -59,6 +59,7 @@ const required = [
   "examples/workflow-readiness-recode.json",
   "examples/workflow-readiness-dataset.json",
   "examples/workflow-readiness-observed.json",
+  "examples/workflow-readiness-workflow.json",
   "examples/reproducibility-manifest.json",
 ];
 const missing = required.filter((path) => !paths.includes(path));

@@ -38,7 +38,7 @@ are synthetic demonstrations, not published scales.
 | --- | --- |
 | Read the output or try the TAM example | [First-use walkthrough](docs/first-use.md) |
 | Adapt the workflow to your own instrument | [Example workflow descriptor](examples/service-quality-workflow/workflow.json) and [JSON Schemas](schemas/) |
-| Inspect a four-factor example with mixed scales | [Workflow-readiness demonstration](examples/workflow-readiness-instrument.json) |
+| Inspect a four-factor example with mixed scales | [Workflow-readiness demonstration](docs/first-use.md#mixed-scale-pls-demonstration-from-source) |
 | Call the library or connect an agent | [Library](#library) or [MCP and agent skill](#mcp-and-agent-skill) |
 | Develop or reproduce the source | [Verify from source](#verify-from-source) and [Contributing](.github/CONTRIBUTING.md) |
 
@@ -106,7 +106,7 @@ Agent tool JSON Schemas live on `@agentbiz/quant-research/tools`. They describe 
 | `agentbiz.measurement.v1` | Declared CB-SEM / PLS-SEM / reliability spec |
 | emitters | SPSS syntax, lavaan text, AMOS JSON paths, SmartPLS indicator map |
 
-The TAM and service-quality example items are **demonstration items**. They are not published scales.
+The TAM, service-quality and workflow-readiness example items are **demonstration items**. They are not published scales.
 
 ## Non-goals
 
