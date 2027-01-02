@@ -1,8 +1,10 @@
+import { requireReflectiveMeasurement } from "./reflective-only.js";
 import { estimatorNote } from "../measurement/index.js";
 import { SCHEMA, type AmosPath, type AmosSpec, type QuantBundle } from "../core/types.js";
 
 export function emitAmosSpec(bundle: QuantBundle): AmosSpec {
   const { measurement } = bundle;
+  requireReflectiveMeasurement(measurement, "AMOS");
   const variables = [
     ...measurement.constructs.map((construct) => construct.code),
     ...measurement.constructs.flatMap((construct) => construct.itemCodes),

@@ -18,6 +18,7 @@ export const REQUIRED_SOURCE_FILES = Object.freeze([
   "examples/reproducibility-manifest.json",
   "examples/tam-workflow.json",
   "examples/service-quality-workflow/workflow.json",
+  "examples/workflow-readiness-workflow.json",
   "scripts/research-workflow.mjs",
 ]);
 
@@ -25,6 +26,7 @@ export const REQUIRED_PACK_FILES = Object.freeze([
   "examples/reproducibility-manifest.json",
   "examples/tam-workflow.json",
   "examples/service-quality-workflow/workflow.json",
+  "examples/workflow-readiness-workflow.json",
 ]);
 
 const FORBIDDEN_PACK_ROOTS = new Set(["src", "test", "fixtures", "scripts"]);

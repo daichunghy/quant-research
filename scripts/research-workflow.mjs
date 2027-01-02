@@ -14,6 +14,7 @@ const DEFAULT_WORKFLOW = "tam";
 const NAMED_WORKFLOWS = Object.freeze({
   tam: join(root, "examples", "tam-workflow.json"),
   "service-quality": join(root, "examples", "service-quality-workflow", "workflow.json"),
+  "workflow-readiness": join(root, "examples", "workflow-readiness-workflow.json"),
 });
 const NAMED_WORKFLOW_NAMES = Object.keys(NAMED_WORKFLOWS);
 
@@ -29,6 +30,7 @@ function usage() {
     "Named workflows:",
     "  tam              examples/tam-workflow.json (default)",
     "  service-quality  examples/service-quality-workflow/workflow.json",
+    "  workflow-readiness  examples/workflow-readiness-workflow.json",
     "",
     "Example: node scripts/research-workflow.mjs --workflow service-quality --out /tmp/service-quality-workflow",
     "Default output: a new directory under the operating system temp directory.",

@@ -21,6 +21,7 @@ export const ERROR_CODES = {
   non_numeric: "non_numeric",
   empty_operations: "empty_operations",
   under_identified: "under_identified",
+  unsupported_formative_emission: "unsupported_formative_emission",
   invalid_receipt: "invalid_receipt",
 } as const;
 

@@ -72,6 +72,7 @@ describe("release-candidate gate", () => {
       "packed archive is missing required example: examples/reproducibility-manifest.json",
       "packed archive is missing required example: examples/tam-workflow.json",
       "packed archive is missing required example: examples/service-quality-workflow/workflow.json",
+      "packed archive is missing required example: examples/workflow-readiness-workflow.json",
     ]));
   });
 

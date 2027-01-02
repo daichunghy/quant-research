@@ -72,6 +72,11 @@ export function emitSpssSyntax(bundle: QuantBundle): string {
   lines.push("");
 
   for (const construct of measurement.constructs) {
+    if (construct.kind === "formative") {
+      lines.push(`* Skipped RELIABILITY for formative construct ${construct.code}; internal consistency alpha is not the formative assessment.`);
+      lines.push("");
+      continue;
+    }
     const source = instrument.constructs.find((item) => item.code === construct.code);
     if (!source) {
       continue;
@@ -85,7 +90,9 @@ export function emitSpssSyntax(bundle: QuantBundle): string {
   }
 
   lines.push("* Structural / SEM estimation is out of scope for this compiler.");
-  lines.push("* Use AMOS, lavaan, or SmartPLS emitters for path specifications.");
+  lines.push(measurement.constructs.some((construct) => construct.kind === "formative")
+    ? "* Use the SmartPLS indicator map or a researcher-reviewed formative path specification."
+    : "* Use AMOS, lavaan, or SmartPLS emitters for path specifications.");
   return `${lines.join("\n")}\n`;
 }
 

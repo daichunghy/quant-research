@@ -1,0 +1,20 @@
+{
+  "workflowVersion": "agentbiz.research-workflow.v1",
+  "name": "Workflow readiness mixed-scale PLS demonstration",
+  "provenance": "demonstration",
+  "inputs": {
+    "instrument": "workflow-readiness-instrument.json",
+    "topicCard": "workflow-readiness-topic-card.json",
+    "observed": "workflow-readiness-observed.json",
+    "dataset": "workflow-readiness-dataset.json",
+    "recode": "workflow-readiness-recode.json",
+    "measurement": "workflow-readiness-measurement.json"
+  },
+  "emitters": [
+    "codebook",
+    "dictionary-csv",
+    "dataset-csv",
+    "spss-data",
+    "smartpls"
+  ]
+}

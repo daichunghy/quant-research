@@ -38,7 +38,7 @@ are synthetic demonstrations, not published scales.
 | --- | --- |
 | Read the output or try the TAM example | [First-use walkthrough](docs/first-use.md) |
 | Adapt the workflow to your own instrument | [Example workflow descriptor](examples/service-quality-workflow/workflow.json) and [JSON Schemas](schemas/) |
-| Inspect a four-factor example with mixed scales | [Workflow-readiness demonstration](examples/workflow-readiness-instrument.json) |
+| Inspect a four-factor example with mixed scales | [Workflow-readiness demonstration](docs/first-use.md#mixed-scale-pls-demonstration-from-source) |
 | Call the library or connect an agent | [Library](#library) or [MCP and agent skill](#mcp-and-agent-skill) |
 | Develop or reproduce the source | [Verify from source](#verify-from-source) and [Contributing](.github/CONTRIBUTING.md) |
 
@@ -106,7 +106,15 @@ Agent tool JSON Schemas live on `@agentbiz/quant-research/tools`. They describe 
 | `agentbiz.measurement.v1` | Declared CB-SEM / PLS-SEM / reliability spec |
 | emitters | SPSS syntax, lavaan text, AMOS JSON paths, SmartPLS indicator map |
 
-The TAM and service-quality example items are **demonstration items**. They are not published scales.
+For mixed reflective/formative instruments, SPSS emission retains labels and
+reverse recodes for all items but skips internal-consistency alpha syntax for
+formative constructs. The lavaan and AMOS emitters reject formative
+specifications rather than silently treating them as reflective factor
+loadings; use the SmartPLS Mode B indicator map or a researcher-reviewed
+formative specification. See [SmartPLS measurement assessment guidance](https://smartpls.com/documentation/functionalities/thresholds/)
+and [lavaan model syntax](https://lavaan.ugent.be/tutorial/syntax1.html).
+
+The TAM, service-quality and workflow-readiness example items are **demonstration items**. They are not published scales.
 
 ## Non-goals
 

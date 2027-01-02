@@ -1,8 +1,10 @@
+import { requireReflectiveMeasurement } from "./reflective-only.js";
 import { estimatorNote } from "../measurement/index.js";
 import type { QuantBundle } from "../core/types.js";
 
 export function emitLavaanSyntax(bundle: QuantBundle): string {
   const { instrument, measurement } = bundle;
+  requireReflectiveMeasurement(measurement, "lavaan");
   const lines: string[] = [
     "# AgentBiz quant-research lavaan specification.",
     "# Demonstration/specification only. This is not a fitted model.",
