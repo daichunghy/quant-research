@@ -106,6 +106,14 @@ Agent tool JSON Schemas live on `@agentbiz/quant-research/tools`. They describe 
 | `agentbiz.measurement.v1` | Declared CB-SEM / PLS-SEM / reliability spec |
 | emitters | SPSS syntax, lavaan text, AMOS JSON paths, SmartPLS indicator map |
 
+For mixed reflective/formative instruments, SPSS emission retains labels and
+reverse recodes for all items but skips internal-consistency alpha syntax for
+formative constructs. The lavaan and AMOS emitters reject formative
+specifications rather than silently treating them as reflective factor
+loadings; use the SmartPLS Mode B indicator map or a researcher-reviewed
+formative specification. See [SmartPLS measurement assessment guidance](https://smartpls.com/documentation/functionalities/thresholds/)
+and [lavaan model syntax](https://lavaan.ugent.be/tutorial/syntax1.html).
+
 The TAM, service-quality and workflow-readiness example items are **demonstration items**. They are not published scales.
 
 ## Non-goals

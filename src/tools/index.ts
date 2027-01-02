@@ -80,7 +80,7 @@ export const TOOL_SCHEMAS = {
   },
   emit_spss_syntax: {
     name: "emit_spss_syntax",
-    description: `Emit SPSS syntax for labels, reverse recodes, and RELIABILITY. Does not execute SPSS. ${demonstrationNote}`,
+    description: `Emit SPSS syntax for labels, reverse recodes, and RELIABILITY for reflective constructs only. Does not execute SPSS. ${demonstrationNote}`,
     parameters: {
       type: "object",
       additionalProperties: false,
@@ -95,7 +95,7 @@ export const TOOL_SCHEMAS = {
   },
   emit_measurement_spec: {
     name: "emit_measurement_spec",
-    description: `Emit lavaan syntax, AMOS path JSON, or a SmartPLS indicator map. Does not fit a model. ${demonstrationNote}`,
+    description: `Emit lavaan syntax, AMOS path JSON, or a SmartPLS indicator map. Formative constructs are unsupported by the lavaan and AMOS emitters; SmartPLS preserves Mode B. Does not fit a model. ${demonstrationNote}`,
     parameters: {
       type: "object",
       additionalProperties: false,
